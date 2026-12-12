@@ -1,7 +1,7 @@
-package hr.fer.projektR.Anketa;
+package hr.fer.projektR.anketa;
 
-import hr.fer.projektR.Korisnik.Korisnik;
-import hr.fer.projektR.Pitanje.Pitanje;
+import hr.fer.projektR.korisnik.Korisnik;
+import hr.fer.projektR.pitanje.Pitanje;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -35,4 +35,14 @@ public class Anketa {
 
     @ManyToOne
     private Korisnik autor;
+
+    public Anketa(String naziv, String opis, LocalDateTime vrijemeKreiranja,
+                  LocalDateTime vrijemeZatvaranja, List<Pitanje> pitanja, Korisnik autor) {
+        this.naziv = naziv;
+        this.opis = opis;
+        this.vrijemeKreiranja = vrijemeKreiranja;
+        this.vrijemeZatvaranja = vrijemeZatvaranja;
+        this.pitanja = pitanja;
+        this.autor = autor;
+    }
 }

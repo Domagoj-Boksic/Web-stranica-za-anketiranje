@@ -1,4 +1,4 @@
-package hr.fer.projektR.Anketa;
+package hr.fer.projektR.anketa;
 
 
 import org.springframework.data.jpa.repository.JpaRepository;
