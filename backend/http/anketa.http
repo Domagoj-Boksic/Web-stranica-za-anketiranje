@@ -1,0 +1,72 @@
+@baseUrl = http://localhost:8080
+
+
+### Kreiranje ankete
+POST {{baseUrl}}/api/ankete?korisnikId=1
+Content-Type: application/json
+
+{
+  "naziv": "Anketa 1",
+  "opis": "Opis ankete 1",
+  "pitanja": [
+    {
+      "tekst": "Vise ponudenih jedan odgovor, obvezno pitanje",
+      "redniBroj": 1,
+      "obvezno": true,
+      "vrstaPitanja": "ZATVORENO",
+      "ponudeniOdgovori": [
+        {
+          "redniBroj": 1,
+          "tekst": "a"
+        },
+        {
+          "redniBroj": 2,
+          "tekst": "b"
+        },
+        {
+          "redniBroj": 3,
+          "tekst": "c"
+        },
+        {
+          "redniBroj": 4,
+          "tekst": "d"
+        }
+      ]
+    },
+    {
+      "tekst": "Vise ponudenih vise odgovora, neobvezno pitanje",
+      "redniBroj": 2,
+      "obvezno": false,
+      "vrstaPitanja": "ZATVORENO",
+      "ponudeniOdgovori": [
+        {
+          "redniBroj": 1,
+          "tekst": "a"
+        },
+        {
+          "redniBroj": 2,
+          "tekst": "b"
+        },
+        {
+          "redniBroj": 3,
+          "tekst": "c"
+        },
+        {
+          "redniBroj": 4,
+          "tekst": "d"
+        }
+      ]
+    },
+    {
+      "tekst": "Otvoreno pitanje, obvezno pitanje",
+      "redniBroj": 3,
+      "obvezno": true,
+      "vrstaPitanja": "OTVORENO",
+      "ponudeniOdgovori": []
+    }
+  ]
+}
+
+
+### Dohvacanje ankete
+GET {{baseUrl}}/api/ankete/1
