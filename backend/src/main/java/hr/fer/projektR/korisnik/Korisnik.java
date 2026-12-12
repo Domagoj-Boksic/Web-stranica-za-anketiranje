@@ -1,6 +1,6 @@
-package hr.fer.projektR.Korisnik;
+package hr.fer.projektR.korisnik;
 
-import hr.fer.projektR.Anketa.Anketa;
+import hr.fer.projektR.anketa.Anketa;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

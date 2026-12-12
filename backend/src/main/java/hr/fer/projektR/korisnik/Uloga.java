@@ -1,4 +1,4 @@
-package hr.fer.projektR.Korisnik;
+package hr.fer.projektR.korisnik;
 
 import lombok.Getter;
 
