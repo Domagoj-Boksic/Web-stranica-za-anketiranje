@@ -1,6 +1,6 @@
-package hr.fer.projektR.Odgovor;
+package hr.fer.projektR.odgovor;
 
-import hr.fer.projektR.Pitanje.Pitanje;
+import hr.fer.projektR.pitanje.Pitanje;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -24,4 +24,9 @@ public class Odgovor {
 
     @ManyToOne
     private Pitanje pitanje;
+
+    public Odgovor(Integer redniBroj, String tekst) {
+        this.redniBroj = redniBroj;
+        this.tekst = tekst;
+    }
 }
