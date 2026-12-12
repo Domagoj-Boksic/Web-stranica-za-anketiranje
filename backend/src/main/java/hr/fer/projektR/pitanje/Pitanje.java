@@ -1,7 +1,7 @@
-package hr.fer.projektR.Pitanje;
+package hr.fer.projektR.pitanje;
 
-import hr.fer.projektR.Anketa.Anketa;
-import hr.fer.projektR.Odgovor.Odgovor;
+import hr.fer.projektR.anketa.Anketa;
+import hr.fer.projektR.odgovor.Odgovor;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -35,4 +35,13 @@ public class Pitanje {
 
     @ManyToOne
     private Anketa anketa;
+
+    public Pitanje(String tekst, Integer redniBroj, Boolean obvezno, VrstaPitanja vrstaPitanja,
+                   List<Odgovor> ponudeniOdgovori) {
+        this.tekst = tekst;
+        this.redniBroj = redniBroj;
+        this.obvezno = obvezno;
+        this.vrstaPitanja = vrstaPitanja;
+        this.ponudeniOdgovori = ponudeniOdgovori;
+    }
 }

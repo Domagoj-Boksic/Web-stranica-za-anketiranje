@@ -1,4 +1,4 @@
-package hr.fer.projektR.Pitanje;
+package hr.fer.projektR.pitanje;
 
 import lombok.Getter;
 
