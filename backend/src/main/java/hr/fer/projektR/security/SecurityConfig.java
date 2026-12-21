@@ -3,6 +3,7 @@ package hr.fer.projektR.security;
 import hr.fer.projektR.korisnik.KorisnikRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -23,8 +24,11 @@ public class SecurityConfig {
                         AuthorizationFilter.class)
                 .authorizeHttpRequests(auth ->
                         auth
+                                .requestMatchers("/oauth2/authorization/**",
+                                        "/login/oauth2/code/**").permitAll()
+                                .requestMatchers("/api/me", "/api/logout").authenticated()
+                                .requestMatchers(HttpMethod.POST, "/api/ankete").authenticated()
                                 .requestMatchers("/api/ankete", "/api/ankete/**").permitAll()
-
                                 .anyRequest().denyAll()
                 )
                 .oauth2Login(oauth2 -> oauth2

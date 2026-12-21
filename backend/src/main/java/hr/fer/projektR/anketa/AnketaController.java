@@ -1,9 +1,11 @@
 package hr.fer.projektR.anketa;
 
 
+import hr.fer.projektR.security.AppOidcUser;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,9 +24,9 @@ public class AnketaController {
             @Valid
             @RequestBody
             AnketaCreateRequest request,
-            Long korisnikId
+            @AuthenticationPrincipal AppOidcUser user
     ) {
-        Anketa anketa = anketaService.kreirajAnketu(request, korisnikId);
+        Anketa anketa = anketaService.kreirajAnketu(request, user.getUserId());
         URI location = URI.create("/api/ankete/" + anketa.getId());
         return ResponseEntity.created(location).body(anketaMapper.toResponse(anketa));
     }
